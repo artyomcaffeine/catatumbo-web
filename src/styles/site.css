@@ -62,11 +62,14 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 /* La bandera del Zulia, del alto del bloque de texto; el ancho sale de su proporción 3:2. */
 .ct-topbar .ct-brand .ct-flag { height: calc(var(--brand-title) + var(--brand-gap) + var(--brand-tagline)); width: auto; }
 
+/* El logo de "Catatumbo Digital", a la izquierda de la bandera y del mismo alto; el ancho sale de su proporción. */
+.ct-topbar .ct-brand .ct-logo { display: block; height: calc(var(--brand-title) + var(--brand-gap) + var(--brand-tagline)); width: auto; }
+
 /* Entre 651 y 1040 px el menú en línea deja poco sitio: título y bandera ocupan lo mismo que antes
    (título mono de ≈ 70 px y bandera de 30 × 20 px, casi el alto del texto a este tamaño). */
 @media (min-width: 651px) and (max-width: 1040px) {
   .ct-topbar .ct-brand { --brand-title: 10.2px; }
-  .ct-topbar .ct-brand .ct-flag { height: 20px; }
+  .ct-topbar .ct-brand .ct-flag, .ct-topbar .ct-brand .ct-logo { height: 20px; }
 }
 
 .ct-menu-button .i-x { display: none; }
