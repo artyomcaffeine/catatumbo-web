@@ -39,6 +39,23 @@ Neben dem Park liegt ein zweites Schutzgebiet, das Wildreservat Ciénagas de Jua
 
 ## Tierwelt
 
+### In Zahlen
+
+Eine Erhebung am Catatumbo, von der Ciénaga de Juan Manuel bis zur Mündung, verzeichnet 306 Arten wildlebender Wirbeltiere:
+
+| Gruppe | Arten |
+| --- | --- |
+| Säugetiere | 12 |
+| Vögel | 142 |
+| Reptilien | 21 |
+| Amphibien | 8 |
+| Fische | 123 |
+| **Wirbeltiere insgesamt** | **306** |
+
+Bei der Pflanzenwelt sind rund 245 Arten von Gefäßpflanzen gemeldet. Die Zahl ist ungefähr, denn die verschiedenen Studien wurden nie zu einer Gesamtzahl zusammengeführt.
+
+Diese Erhebung umfasst ein anderes Gebiet als die von Inparques, deshalb stimmt sie nicht mit den 212 Vogelarten weiter unten überein.
+
 ### Vögel
 
 Im Park sind 212 Vogelarten nachgewiesen. Vom Boot aus sieht man Silberreiher, Blaureiher, Jabirus, Enten, Möwen, Seeschwalben und Karakaras. Achte auch auf den Halsband-Wehrvogel (*Chauna chavaria*), einen großen Sumpfvogel, der nur in den Becken des Maracaibo-Sees und des Río Magdalena vorkommt, und auf den Hornwehrvogel (*Anhima cornuta*).
@@ -69,7 +86,7 @@ Man fährt mit dem Boot ab Puerto Concha, bei Santa Bárbara del Zulia, in den P
 
 ## Quellen
 
-Fläche und Arten nach Inparques (1996), wiedergegeben von Key Biodiversity Areas. Andere Quellen nennen leicht abweichende Zahlen.
+Fläche und die 212 Vogelarten nach Inparques (1996), wiedergegeben von Key Biodiversity Areas. Die Zahlen unter „In Zahlen“ stammen aus einer anderen Erhebung am Catatumbo. Andere Quellen nennen leicht abweichende Zahlen.
 
 - [Wikipedia · Ciénagas del Catatumbo National Park](https://en.wikipedia.org/wiki/Ci%C3%A9nagas_del_Catatumbo_National_Park)
 - [Key Biodiversity Areas · Parque Nacional Ciénagas de Juan Manuel](https://www.keybiodiversityareas.org/site/factsheet/14955)

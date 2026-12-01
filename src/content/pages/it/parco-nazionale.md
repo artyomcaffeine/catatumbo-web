@@ -39,6 +39,23 @@ Accanto al parco c'è una seconda area protetta, la Riserva faunistica Ciénagas
 
 ## Fauna
 
+### In cifre
+
+Un inventario del Catatumbo, dalla Ciénaga de Juan Manuel fino alla foce, riporta 306 specie di vertebrati selvatici:
+
+| Gruppo | Specie |
+| --- | --- |
+| Mammiferi | 12 |
+| Uccelli | 142 |
+| Rettili | 21 |
+| Anfibi | 8 |
+| Pesci | 123 |
+| **Totale vertebrati** | **306** |
+
+Quanto alla flora, sono state segnalate circa 245 specie di piante vascolari. La cifra è approssimativa, perché i diversi studi non sono mai stati riuniti in un totale.
+
+Questo inventario copre una zona diversa da quella di Inparques, per questo non coincide con le 212 specie di uccelli indicate più sotto.
+
 ### Uccelli
 
 Nel parco sono state registrate 212 specie di uccelli. Dalla barca si vedono aironi bianchi maggiori, aironi azzurri minori, jabirù, anatre, gabbiani, sterne e caracara. Cerca anche il chajà settentrionale (*Chauna chavaria*), un grande uccello di palude che vive solo nei bacini del lago di Maracaibo e del río Magdalena, e il chajà cornuto (*Anhima cornuta*).
@@ -69,7 +86,7 @@ Si entra in barca da Puerto Concha, vicino a Santa Bárbara del Zulia. Il percor
 
 ## Fonti
 
-Superficie e specie secondo Inparques (1996), riportate da Key Biodiversity Areas. Altre fonti danno cifre leggermente diverse.
+Superficie e 212 specie di uccelli secondo Inparques (1996), riportate da Key Biodiversity Areas. Le cifre di «In cifre» vengono da un altro inventario del Catatumbo. Altre fonti danno cifre leggermente diverse.
 
 - [Wikipedia · Ciénagas del Catatumbo National Park](https://en.wikipedia.org/wiki/Ci%C3%A9nagas_del_Catatumbo_National_Park)
 - [Key Biodiversity Areas · Parque Nacional Ciénagas de Juan Manuel](https://www.keybiodiversityareas.org/site/factsheet/14955)

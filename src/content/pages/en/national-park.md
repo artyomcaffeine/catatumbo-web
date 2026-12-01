@@ -38,6 +38,23 @@ Next to the park lies a second protected area, the Ciénagas de Juan Manuel, Agu
 
 ## Wildlife
 
+### In numbers
+
+A survey of the Catatumbo, from the Ciénaga de Juan Manuel to the river mouth, reports 306 species of wild vertebrates:
+
+| Group | Species |
+| --- | --- |
+| Mammals | 12 |
+| Birds | 142 |
+| Reptiles | 21 |
+| Amphibians | 8 |
+| Fish | 123 |
+| **Total vertebrates** | **306** |
+
+As for plants, about 245 species of vascular plants have been reported. The figure is approximate, because the different studies have not been combined into a single total.
+
+This survey covers a different area from Inparques's, so it does not match the 212 bird species given below.
+
 ### Birds
 
 The park has 212 recorded bird species. From the boat you will see great egrets, little blue herons, jabiru storks, ducks, gulls, terns and caracaras. Look out too for the northern screamer (*Chauna chavaria*), a large marsh bird found only in the Lake Maracaibo and Magdalena basins, and the horned screamer (*Anhima cornuta*).
@@ -68,7 +85,7 @@ You enter by boat from Puerto Concha, near Santa Bárbara del Zulia. The route f
 
 ## Sources
 
-Area and species figures are from Inparques (1996), as reported by Key Biodiversity Areas. Other sources give slightly different figures.
+Area figures and the 212 bird species are from Inparques (1996), as reported by Key Biodiversity Areas. The figures under “In numbers” come from a separate survey of the Catatumbo. Other sources give slightly different figures.
 
 - [Wikipedia · Ciénagas del Catatumbo National Park](https://en.wikipedia.org/wiki/Ci%C3%A9nagas_del_Catatumbo_National_Park)
 - [Key Biodiversity Areas · Parque Nacional Ciénagas de Juan Manuel](https://www.keybiodiversityareas.org/site/factsheet/14955)

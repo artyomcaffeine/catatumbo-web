@@ -38,6 +38,23 @@ Junto al parque está otra área protegida, la Reserva de Fauna Silvestre Ciéna
 
 ## Fauna
 
+### En cifras
+
+Un inventario del Catatumbo, desde la Ciénaga de Juan Manuel hasta su desembocadura, reporta 306 especies de vertebrados silvestres:
+
+| Grupo | Especies |
+| --- | --- |
+| Mamíferos | 12 |
+| Aves | 142 |
+| Reptiles | 21 |
+| Anfibios | 8 |
+| Peces | 123 |
+| **Total de vertebrados** | **306** |
+
+En cuanto a la flora, se han reportado unas 245 especies de plantas vasculares. Es una cifra aproximada, porque los distintos estudios no se han unido para dar un número total.
+
+Este inventario cubre una zona distinta de la de Inparques, por eso no coincide con las 212 especies de aves que se citan abajo.
+
 ### Aves
 
 Se han registrado 212 especies. Desde la lancha se ven garzas blancas, garzas azules, jabirús, patos, gaviotas, charranes y caracaras. Busca también el chavarrí (*Chauna chavaria*), un ave grande de pantano que solo vive en las cuencas del Lago de Maracaibo y del río Magdalena, y el aruco (*Anhima cornuta*).
@@ -68,7 +85,7 @@ Se entra en lancha desde Puerto Concha, cerca de Santa Bárbara del Zulia. La ru
 
 ## Fuentes
 
-Las cifras de superficie y especies son de Inparques (1996), según Key Biodiversity Areas. Otras fuentes dan cifras algo distintas.
+Las cifras de superficie y las 212 especies de aves son de Inparques (1996), según Key Biodiversity Areas. Las de «En cifras» vienen de otro inventario del Catatumbo. Otras fuentes dan cifras algo distintas.
 
 - [Wikipedia · Parque nacional Ciénagas del Catatumbo](https://es.wikipedia.org/wiki/Parque_nacional_Ci%C3%A9nagas_del_Catatumbo)
 - [Key Biodiversity Areas · Parque Nacional Ciénagas de Juan Manuel](https://www.keybiodiversityareas.org/site/factsheet/14955)

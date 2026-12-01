@@ -39,6 +39,23 @@ Le parc occupe la plaine du delta, à peine au-dessus du niveau du lac. Des rivi
 
 ## Faune
 
+### En chiffres
+
+Un inventaire du Catatumbo, de la Ciénaga de Juan Manuel jusqu'à son embouchure, recense 306 espèces de vertébrés sauvages :
+
+| Groupe | Espèces |
+| --- | --- |
+| Mammifères | 12 |
+| Oiseaux | 142 |
+| Reptiles | 21 |
+| Amphibiens | 8 |
+| Poissons | 123 |
+| **Total des vertébrés** | **306** |
+
+Côté flore, environ 245 espèces de plantes vasculaires ont été signalées. Le chiffre est approximatif, car les différentes études n'ont pas été réunies pour donner un total.
+
+Cet inventaire couvre une zone différente de celle d'Inparques, il ne correspond donc pas aux 212 espèces d'oiseaux citées plus bas.
+
 ### Oiseaux
 
 Le parc compte 212 espèces d'oiseaux recensées. Depuis le bateau, on voit des grandes aigrettes, des aigrettes bleues, des jabirus, des canards, des mouettes, des sternes et des caracaras. Cherchez aussi le kamichi à collier (*Chauna chavaria*), grand oiseau des marais qui ne vit que dans les bassins du lac Maracaibo et du río Magdalena, et le kamichi cornu (*Anhima cornuta*).
@@ -69,7 +86,7 @@ On y entre en bateau depuis Puerto Concha, près de Santa Bárbara del Zulia. L'
 
 ## Sources
 
-Superficie et espèces d'après Inparques (1996), repris par Key Biodiversity Areas. D'autres sources donnent des chiffres légèrement différents.
+Superficie et 212 espèces d'oiseaux d'après Inparques (1996), repris par Key Biodiversity Areas. Les chiffres de « En chiffres » viennent d'un autre inventaire du Catatumbo. D'autres sources donnent des chiffres légèrement différents.
 
 - [Wikipedia · Ciénagas del Catatumbo National Park](https://en.wikipedia.org/wiki/Ci%C3%A9nagas_del_Catatumbo_National_Park)
 - [Key Biodiversity Areas · Parque Nacional Ciénagas de Juan Manuel](https://www.keybiodiversityareas.org/site/factsheet/14955)
