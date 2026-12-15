@@ -11,8 +11,12 @@ import { Image } from 'astro:assets';
 import palmsImage from '../../assets/img/catatumbo-02.jpg';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
+import PhotoCredit from '../../components/PhotoCredit.astro';
+import PlaceCard from '../../components/PlaceCard.astro';
 import Icon, { type IconName } from '../../components/Icon.astro';
 import { LANGS, useTranslations, type Lang, type UIKey } from '../../i18n/ui';
+import { CARD_PHOTO, CARD_PHOTO_FALLBACK } from '../../lib/card-photos';
+import { WELCOME_PHOTO } from '../../lib/credits';
 import { navIn, pageUrl, urlOf, type PageKey } from '../../lib/pages';
 
 export function getStaticPaths() {
@@ -27,20 +31,20 @@ const lightning = await urlOf('lightning', lang);
 /* Grupo que se muestra como fila de iconos en vez de tarjetas. */
 const TIPS_GROUP = 'tips';
 
-/* Colores e iconos de las tarjetas, por página. */
-const CARD: Partial<Record<PageKey, { tone: string; icon: IconName }>> = {
-  lightning: { tone: 'communities', icon: 'bolt' },
-  history: { tone: 'public', icon: 'book' },
-  seasons: { tone: 'heritage', icon: 'calendar' },
-  responsible: { tone: 'protected', icon: 'heart' },
-  tours: { tone: 'protected', icon: 'boat' },
-  photography: { tone: 'communities', icon: 'camera' },
-  park: { tone: 'protected', icon: 'leaf' },
-  villages: { tone: 'heritage', icon: 'stilts' },
-  itinerary: { tone: 'public', icon: 'route' },
-  lodging: { tone: 'communities', icon: 'bed' },
+/* Iconos de las tarjetas, por página. Sus fotos están en lib/card-photos.ts. */
+const CARD_ICON: Partial<Record<PageKey, IconName>> = {
+  lightning: 'bolt',
+  history: 'book',
+  seasons: 'calendar',
+  responsible: 'heart',
+  tours: 'boat',
+  photography: 'camera',
+  park: 'leaf',
+  villages: 'stilts',
+  itinerary: 'route',
+  lodging: 'bed',
 };
-const CARD_FALLBACK = { tone: 'public', icon: 'compass' as IconName };
+const CARD_ICON_FALLBACK: IconName = 'compass';
 
 /* Los consejos de viaje: icono y texto corto (i18n/ui.ts) por página. */
 const TIP: Partial<Record<PageKey, { icon: IconName; title: UIKey; body: UIKey }>> = {
@@ -62,6 +66,7 @@ const TIP: Partial<Record<PageKey, { icon: IconName; title: UIKey; body: UIKey }
       </div>
       <figure class="welcome-photo">
         <Image src={palmsImage} alt={t('welcome.photoAlt')} widths={[420, 640, 900]} sizes="(max-width: 650px) 100vw, 34vw" format="webp" />
+        <figcaption class="mono-credit"><PhotoCredit credit={WELCOME_PHOTO} /></figcaption>
       </figure>
       <div class="welcome-copy">
         <p class="ct-body copy-body">{t('welcome.body')}</p>
@@ -91,18 +96,15 @@ const TIP: Partial<Record<PageKey, { icon: IconName; title: UIKey; body: UIKey }
         </ul>
       ) : (
         <div class="ct-places">
-          {pages.map((p, n) => {
-            const card = CARD[p.data.key] ?? CARD_FALLBACK;
-            return (
-              <article class={`ct-place ct-place-${card.tone}`}>
-                <span class="card-icon"><Icon name={card.icon} size={26} /></span>
-                <span class="ct-place-number">{String(n + 1).padStart(2, '0')}</span>
-                <h3 class="display-card">{p.data.title}</h3>
-                <p class="copy-card">{p.data.description}</p>
-                <a href={pageUrl(p)}>{t('card.go')}</a>
-              </article>
-            );
-          })}
+          {pages.map((p, n) => (
+            <PlaceCard
+              lang={lang}
+              page={p}
+              number={String(n + 1).padStart(2, '0')}
+              photo={CARD_PHOTO[p.data.key] ?? CARD_PHOTO_FALLBACK}
+              icon={CARD_ICON[p.data.key] ?? CARD_ICON_FALLBACK}
+            />
+          ))}
         </div>
       )}
     </section>

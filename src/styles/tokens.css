@@ -13,19 +13,18 @@
   --gold: #d4ac50;
   --gold-soft: #ebc96e;
   --rust: #b3654b;
+  /* --rust con contraste de texto (4.5:1, WCAG AA): --rust queda para la marca, bordes y el foco. */
+  --rust-text: #894d3a;
   --cream: #f0eadb;
   --line: rgba(25, 44, 48, .28);
   --surface: var(--paper);
   --surface-sunk: #e2dece;
   --surface-panel: #dcd8c8;
-  --surface-band: #d6cfba;
-  --split-text: #485759;
-  --split-tag: #99543f;
   --text: var(--ink);
   --text-body: #354649;
-  --text-muted: #566264;
-  --text-meta: #667577;
-  --text-index: #9b553f;
+  --text-muted: #545f61;
+  --text-meta: #535f61;
+  --text-index: #8b4c39;
   --link: #315e5e;
   --warning: #874a38;
   --rule: var(--line);
@@ -33,23 +32,22 @@
   --action: var(--teal);
   --action-hover: #397377;
   --on-action: #f5edd7;
-  --action-outline: var(--teal);
-  --on-action-outline: var(--teal);
   --focus: var(--rust);
   --selection: var(--gold);
   --panel-accent: var(--teal);
   --meter-track: #c5c6b7;
   --meter-fill: var(--rust);
   --skeleton: #d0cebf;
-  --place-protected: #dbe0cf;
-  --place-communities: #e1dccb;
-  --place-heritage: #e5d6c6;
-  --place-public: #d5dfd8;
-  --place-text: var(--ink);
-  --place-muted: #566264;
-  --place-link: #315f60;
-  --place-type: #786c54;
-  --place-number: #ac9b72;
+  /* Las fichas llevan una foto bajo un velo oscuro, en los dos modos: texto claro. Arriba el velo es más ligero;
+     aun sobre una zona blanca de la foto, el texto llega a 4.5:1 (tests/contrast.test.ts). */
+  --place-veil-top: rgba(14, 30, 34, .72);
+  --place-veil-bottom: rgba(14, 30, 34, .88);
+  --place-text: var(--on-photo);
+  --place-muted: var(--on-photo);
+  --place-link: var(--on-photo-link);
+  --place-type: var(--on-photo-link);
+  --place-number: var(--on-photo);
+  --place-focus: var(--on-photo-link);
   --photo-ground: #1b343b;
   --on-photo: var(--cream);
   --on-photo-body: rgba(247, 240, 222, .87);
@@ -57,25 +55,20 @@
   --on-photo-eyebrow: #dfbf74;
   --on-photo-link: #f4d47f;
   --map-sheet: #cfcbb8;
-  --map-water: #78a09b;
-  --map-ripple: #71999a;
   --map-land: #dfd7b7;
-  --map-land-edge: #aeaa8d;
-  --map-wetland: #a7b9a1;
-  --map-wetland-edge: #738e7c;
-  --map-river: #4b7474;
   --map-pin: #a8503d;
   --map-user: #bd442c;
   --map-user-ring: #fff4d7;
   --map-label: #1c3536;
-  --map-water-label: #315c60;
-  --map-scale: #5e7168;
   --map-controls: #d8d3bf;
   --map-controls-text: #435854;
   --font-display: 'Fraunces', Georgia, serif;
   --font-brand: 'Federo', 'Fraunces', Georgia, serif;
   --font-sans: 'DM Sans', system-ui, sans-serif;
   --font-mono: 'DM Mono', ui-monospace, monospace;
+  /* Letra mínima: créditos, rótulos y marcas (--size-fine); lo que hay que leer, como avisos y datos (--size-small). */
+  --size-fine: 10px;
+  --size-small: 12px;
   --topbar-height: 70px;
   --topbar-height-sm: 60px;
   --section-pad: 96px;
@@ -110,12 +103,12 @@
   --text-muted: #c3c7ba;
   --text-meta: #c3c7ba;
   --text-index: #d8b761;
+  --rust-text: #d5a99a;
+  --focus: var(--rust-text);
   --link: #e4c975;
   --warning: #f3bd96;
   --rule: rgba(234, 227, 206, .3);
   --rule-soft: rgba(230, 223, 202, .22);
-  --action-outline: #d9bd6d;
-  --on-action-outline: #f4e6bc;
   --panel-accent: #e4c975;
   color-scheme: dark;
 }
@@ -129,12 +122,12 @@
     --text-muted: #c3c7ba;
     --text-meta: #c3c7ba;
     --text-index: #d8b761;
+    --rust-text: #d5a99a;
+    --focus: var(--rust-text);
     --link: #e4c975;
     --warning: #f3bd96;
     --rule: rgba(234, 227, 206, .3);
     --rule-soft: rgba(230, 223, 202, .22);
-    --action-outline: #d9bd6d;
-    --on-action-outline: #f4e6bc;
     --panel-accent: #e4c975;
     color-scheme: dark;
   }
@@ -143,7 +136,6 @@
 .display-hero { font-family: var(--font-display); font-size: 119px; line-height: 0.91; font-weight: 500; letter-spacing: -0.058em; font-optical-sizing: auto; }
 .display-section { font-family: var(--font-display); font-size: 69px; line-height: 1.05; font-weight: 500; letter-spacing: -0.045em; font-optical-sizing: auto; }
 .display-figure { font-family: var(--font-display); font-size: 62px; line-height: 0.95; font-weight: 500; letter-spacing: -0.06em; font-optical-sizing: auto; }
-.display-band { font-family: var(--font-display); font-size: 47px; line-height: 1.05; font-weight: 500; letter-spacing: -0.045em; font-optical-sizing: auto; }
 .display-panel { font-family: var(--font-display); font-size: 29px; line-height: 1.1; font-weight: 500; font-optical-sizing: auto; }
 .display-card { font-family: var(--font-display); font-size: 28px; line-height: 1.12; font-weight: 500; font-optical-sizing: auto; }
 .display-brand { font-family: var(--font-display); font-size: 28px; line-height: 0.9; font-weight: 500; font-optical-sizing: auto; }
@@ -151,13 +143,10 @@
 .copy-lead { font-family: var(--font-sans); font-size: 16px; line-height: 1.7; font-weight: 400; }
 .copy-body { font-family: var(--font-sans); font-size: 15px; line-height: 1.86; font-weight: 400; }
 .copy-small { font-family: var(--font-sans); font-size: 14px; line-height: 1.85; font-weight: 400; }
-.copy-column { font-family: var(--font-sans); font-size: 13px; line-height: 1.8; font-weight: 400; }
 .copy-card { font-family: var(--font-sans); font-size: 12px; line-height: 1.7; font-weight: 400; }
-.copy-micro { font-family: var(--font-sans); font-size: 10px; line-height: 1.6; font-weight: 400; }
 .mono-eyebrow { font-family: var(--font-mono); font-size: 10px; line-height: 1.4; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; }
 .mono-nav { font-family: var(--font-mono); font-size: 10px; line-height: 1.4; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
 .mono-action { font-family: var(--font-mono); font-size: 10px; line-height: 1.4; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
 .mono-brand { font-family: var(--font-mono); font-size: 11px; line-height: 1.05; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; }
 .mono-data { font-family: var(--font-mono); font-size: 11px; line-height: 1.4; font-weight: 400; }
-.mono-coordinate { font-family: var(--font-mono); font-size: 10px; line-height: 1.8; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
-.mono-credit { font-family: var(--font-mono); font-size: 8px; line-height: 1.5; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
+.mono-credit { font-family: var(--font-mono); font-size: var(--size-fine); line-height: 1.5; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }

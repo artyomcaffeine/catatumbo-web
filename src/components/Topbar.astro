@@ -10,6 +10,9 @@ interface Props { lang: Lang; current?: PageKey; alternates: { lang: Lang; href:
 const { lang, current, alternates } = Astro.props;
 const t = useTranslations(lang);
 const nav = await navIn(lang);
+
+/* El icono ☰ del botón del menú y de su enlace sin JavaScript. */
+const MENU_ICON = 'M4 5h16M4 12h16M4 19h16';
 ---
 <header class="ct-topbar">
   <Brand lang={lang} />
@@ -47,9 +50,15 @@ const nav = await navIn(lang);
         ))}
       </ul>
     </details>
-    <button class="ct-menu-button" id="menu-toggle" type="button" aria-label={t('menu.open')} aria-expanded="false" aria-controls="nav">
-      <svg class="ct-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-menu" d="M4 5h16M4 12h16M4 19h16"/><path class="i-x" d="M18 6 6 18M6 6l12 12"/></svg>
+    <button class="ct-menu-button" id="menu-toggle" type="button" aria-label={t('menu.aria')} aria-expanded="false" aria-controls="nav">
+      <svg class="ct-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-menu" d={MENU_ICON}/><path class="i-x" d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
+    <!-- Sin JavaScript el botón no abre nada (site.css lo oculta): el icono lleva al mapa del sitio del pie. -->
+    <noscript>
+      <a class="ct-menu-button" href="#site-map" aria-label={t('footer.nav')}>
+        <svg class="ct-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={MENU_ICON}/></svg>
+      </a>
+    </noscript>
   </div>
 </header>
 
@@ -57,161 +66,101 @@ const nav = await navIn(lang);
   import { rememberLang } from '../lib/lang';
 
   /* Los dos desplegables (menú en teléfonos e idioma) cuelgan del mismo sitio: solo uno abierto a la vez.
-     Se despliegan hacia abajo al abrirse y se recogen hacia la barra al cerrarse (ver site.css).
-
-       abrir:   clase/atributo de abierto ──▶ animación menu-drop
-       cerrar:  clase is-closing ──▶ animación menu-rise ──▶ (animationend) se quita lo de abierto */
-  const CLOSING = 'is-closing';
-
+     Se despliegan hacia abajo al abrirse (ver site.css) y se cierran de golpe. */
   const button = document.getElementById('menu-toggle')!;
   const nav = document.getElementById('nav')!;
   const menu = document.querySelector<HTMLDetailsElement>('[data-lang-menu]')!;
-  const list = menu.querySelector('ul')!;
-
-  /* Cierres en curso: lo que falta por hacer cuando termine la animación de cada desplegable. */
-  const pending = new Map<HTMLElement, () => void>();
-
-  /* Recoge un desplegable y, al terminar la animación, lo cierra de verdad (done). Sin animación si el visitante
-     pidió menos movimiento. */
-  function fold(el: HTMLElement, done: () => void) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      done();
-      return;
-    }
-
-    const end = () => {
-      unfold(el);
-      done();
-    };
-
-    el.classList.add(CLOSING);
-    el.addEventListener('animationend', end, { once: true });
-    pending.set(el, end);
-  }
-
-  /* Cancela un cierre en curso: se vuelve a abrir antes de que termine de recogerse. */
-  function unfold(el: HTMLElement) {
-    const end = pending.get(el);
-    if (!end) {
-      return;
-    }
-
-    el.removeEventListener('animationend', end);
-    el.classList.remove(CLOSING);
-    pending.delete(el);
-  }
-
-  const navOpen = () => nav.classList.contains('is-open') && !nav.classList.contains(CLOSING);
-  const langOpen = () => menu.open && !list.classList.contains(CLOSING);
 
   /* Menú en teléfonos: el botón abre y cierra la navegación. Al abrirla, cierra el idioma. */
-  function openNav() {
-    unfold(nav);
-    nav.classList.add('is-open');
-    button.classList.add('is-open');
-    button.setAttribute('aria-expanded', 'true');
-    closeLang();
+  enum Nav {
+    Open = 'open',
+    Closed = 'closed',
   }
 
-  function closeNav() {
-    if (!navOpen()) {
-      return;
-    }
-
-    button.classList.remove('is-open');
-    button.setAttribute('aria-expanded', 'false');
-    fold(nav, () => nav.classList.remove('is-open'));
+  function setNav(state: Nav) {
+    const open = state === Nav.Open;
+    nav.classList.toggle('is-open', open);
+    button.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
   }
 
-  /* Selector de idioma (un <details>, así funciona sin JavaScript). Con JavaScript el script lo abre y lo cierra,
-     para poder animar el cierre. Al abrirlo, cierra la navegación. */
-  function openLang() {
-    unfold(list);
-    menu.open = true;
-    closeNav();
-  }
+  const isNavOpen = () => nav.classList.contains('is-open');
 
-  function closeLang() {
-    if (!langOpen()) {
-      return;
-    }
-
-    fold(list, () => { menu.open = false; });
-  }
-
-  button.addEventListener('click', () => {
-    if (navOpen()) {
-      closeNav();
-      return;
-    }
-
-    openNav();
-  });
-
-  menu.querySelector('summary')!.addEventListener('click', (e) => {
-    e.preventDefault();
-
-    if (langOpen()) {
-      closeLang();
-      return;
-    }
-
-    openLang();
-  });
-
-  /* El idioma se cierra al pulsar fuera o con Escape, y recuerda el idioma elegido para la próxima visita
-     a la raíz del sitio. */
-  document.addEventListener('click', (e) => {
-    if (!menu.contains(e.target as Node)) {
-      closeLang();
-    }
-  });
-
-  menu.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !langOpen()) {
-      return;
-    }
-
-    closeLang();
-    menu.querySelector('summary')!.focus();
-  });
-
-  /* Grupos del menú (<details name="nav-group">: el navegador ya deja uno solo abierto). Se cierran al pulsar
-     fuera o con Escape. Abrir un grupo cierra el idioma, y abrir el idioma cierra los grupos. */
+  /* Grupos del menú (<details name="nav-group">: el navegador ya deja uno solo abierto). */
   const groups = [...document.querySelectorAll<HTMLDetailsElement>('[data-nav-group]')];
   const openGroup = () => groups.find((g) => g.open);
 
+  button.addEventListener('click', () => {
+    const state = isNavOpen() ? Nav.Closed : Nav.Open;
+    setNav(state);
+    if (state === Nav.Open) {
+      menu.open = false;
+    }
+  });
+
+  /* Abrir un grupo cierra el idioma; abrir el idioma cierra los grupos y la navegación. */
   groups.forEach((g) => {
     g.addEventListener('toggle', () => {
       if (g.open) {
-        closeLang();
+        menu.open = false;
       }
     });
   });
 
   menu.addEventListener('toggle', () => {
-    if (menu.open) {
-      groups.forEach((g) => { g.open = false; });
-    }
-  });
-
-  document.addEventListener('click', (e) => {
-    const group = openGroup();
-    if (group && !group.contains(e.target as Node)) {
-      group.open = false;
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    const group = openGroup();
-    if (e.key !== 'Escape' || !group) {
+    if (!menu.open) {
       return;
     }
 
-    group.open = false;
-    group.querySelector('summary')!.focus();
+    groups.forEach((g) => { g.open = false; });
+    setNav(Nav.Closed);
   });
 
+  /* Pulsar fuera de un desplegable abierto lo cierra. */
+  document.addEventListener('click', (e) => {
+    const target = e.target as Node;
+
+    const group = openGroup();
+    if (group && !group.contains(target)) {
+      group.open = false;
+    }
+
+    if (!menu.contains(target)) {
+      menu.open = false;
+    }
+
+    if (isNavOpen() && !nav.contains(target) && !button.contains(target)) {
+      setNav(Nav.Closed);
+    }
+  });
+
+  /* Escape cierra solo el de más dentro y devuelve el foco a lo que lo abrió:
+     un grupo (dentro de la navegación), si no el idioma, si no la navegación. */
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') {
+      return;
+    }
+
+    const group = openGroup();
+    if (group) {
+      group.open = false;
+      group.querySelector('summary')!.focus();
+      return;
+    }
+
+    if (menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')!.focus();
+      return;
+    }
+
+    if (isNavOpen()) {
+      setNav(Nav.Closed);
+      button.focus();
+    }
+  });
+
+  /* El idioma elegido se recuerda para la próxima visita a la raíz del sitio. */
   menu.querySelectorAll<HTMLAnchorElement>('a[hreflang]').forEach((a) => {
     a.addEventListener('click', () => rememberLang(a.hreflang));
   });
